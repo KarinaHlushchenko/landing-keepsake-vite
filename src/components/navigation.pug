@@ -1,0 +1,14 @@
+nav.nav(aria-label="Main")
+  ul.nav__list
+    each item in navItems
+      li
+        //- клас is-active додається лише активному пункту
+        a.nav__link(class={ 'is-active': item.active } href=item.href aria-current=(item.active ? 'page' : false))= item.text
+
+  .nav__extra
+    +btn('Contact us', '#contact')
+    +btn('Favourites', '#', 'ghost')
+    address.nav__contacts
+      a(href=`mailto:${contact.email}`)= contact.email
+      a(href=`tel:${contact.phoneHref}`)= contact.phone
+    +socials(socials)

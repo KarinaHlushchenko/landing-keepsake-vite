@@ -1,0 +1,6 @@
+//- +socials(socials), де socials - масив з src/data/socials.pug
+mixin socials(items)
+  ul.socials
+    each item in items
+      li
+        a(href=item.href aria-label=item.label)= item.short

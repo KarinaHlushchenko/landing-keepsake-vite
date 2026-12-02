@@ -1,2 +1,33 @@
+- const year = new Date().getFullYear()
+
 footer.footer
-    .footer-outer
+  .container
+    .footer__top
+      form#subscribe.subscribe(novalidate)
+        h2.subscribe__title Subscribe
+        .subscribe__fields
+          .subscribe__row
+            label.sr(for="email") Email
+            input#email.input(type="email" name="email" placeholder="Your email" required aria-describedby="email-error")
+            button.btn(type="submit") Subscribe
+          p#email-error.error Please enter a valid email.
+          label.agree
+            input#agree(type="checkbox" required aria-describedby="agree-error")
+            |  I agree to receive news
+          p#agree-error.error Please accept the agreement.
+        p#success.success(hidden) Thank you! You are subscribed.
+
+      .footer__links
+        each column in footerColumns
+          div
+            h2.footer__title= column.title
+            ul
+              each link in column.links
+                li: a(href="#")= link
+
+    .footer__bottom
+      p.copy &copy; #{year} Keepsake. All rights reserved.
+      +socials(socials)
+
+a.up(href="#top" aria-label="Back to top")
+  +icon('arrow-up')
