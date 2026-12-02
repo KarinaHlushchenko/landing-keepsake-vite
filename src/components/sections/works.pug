@@ -1,0 +1,19 @@
+//- Портфоліо: радіокнопки, чипи й картки генеруються з масивів
+section#works.section.works
+  .container
+    h2.title Our awesome works
+
+    //- індекс i потрібен, щоб перша кнопка (All) була обрана
+    each filter, i in filters
+      input.sr(type="radio" name="filter" id=`f-${filter.id}` checked=(i === 0))
+
+    .chips
+      each filter in filters
+        label.chip(for=`f-${filter.id}`)= filter.label
+
+    ul.grid
+      each work in works
+        li(data-category=work.category)
+          +work-card(work)
+
+    +btn('Load more works', '#', 'ghost')(class="btn--center")

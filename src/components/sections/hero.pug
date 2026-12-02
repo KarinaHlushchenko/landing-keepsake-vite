@@ -1,0 +1,9 @@
+//- Перший екран
+section.hero
+  .container
+    h1.hero__title We're Keepsake, a digital &amp; branding agency
+    p.hero__text We create memorable brands, websites and print materials that people keep and love.
+    .hero__buttons
+      +btn('See our works', '#works')
+      //- &attributes: додаємо довільний aria-label
+      +btn('Get in touch', '#contact', 'ghost')(aria-label="Get in touch with Keepsake")

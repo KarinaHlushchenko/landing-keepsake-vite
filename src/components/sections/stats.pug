@@ -1,0 +1,7 @@
+section.stats-wrap(aria-label="Statistics")
+  .container
+    ul.stats
+      each stat in stats
+        li
+          span.stats__num= stat.num
+          span.stats__label= stat.label

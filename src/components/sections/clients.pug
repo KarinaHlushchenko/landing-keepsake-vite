@@ -1,0 +1,20 @@
+section#clients.section
+  .container
+    h2.title Clients &amp; kind words
+    ul.clients
+      each client in clients
+        li= client
+
+    figure.review
+      +icon('quote', '#f95858')(class="review__quote")
+      blockquote.review__text= review.text
+      figcaption.review__author
+        span.avatar(aria-hidden="true")= review.initials
+        span
+          b.review__name= review.name
+          br
+          span.review__job= review.job
+      //- три крапки слайдера, активна перша
+      .dots(aria-hidden="true")
+        each dot, i in [1, 2, 3]
+          span.dot(class={ 'dot--on': i === 0 })
