@@ -1,19 +1,24 @@
 extends ../layouts/main
 
-block fonts
-    include ../includes/fonts
+//- title замінює вміст блоку макета
+block title
+  title Keepsake — a digital & branding agency
 
+//- append додає до блоку, не замінюючи його
 append meta
-    include ../includes/meta
+  include ../includes/meta
+
+block fonts
+  include ../includes/fonts
 
 block data
-    include ../data/data
+  include ../data/data
 
 block header
-    include ../components/header
+  include ../components/header
 
 block content
-    include ../components/content
+  include ../components/content
 
 block footer
-    include ../components/footer
+  include ../components/footer
