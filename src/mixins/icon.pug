@@ -1,0 +1,40 @@
+//- +icon('web', '#2cd5c4'). Другий параметр - колір (за замовчуванням currentColor)
+mixin icon(name, color)
+  - const c = color || 'currentColor'
+  case name
+    when 'burger-open'
+      svg(width="20" height="20" viewBox="0 0 20 20" aria-hidden="true")&attributes(attributes)
+        path(d="M2 5h16M2 10h16M2 15h16" stroke=c stroke-width="2" fill="none")
+    when 'burger-close'
+      svg(width="20" height="20" viewBox="0 0 20 20" aria-hidden="true")&attributes(attributes)
+        path(d="M4 4l12 12M16 4L4 16" stroke=c stroke-width="2" fill="none")
+    when 'heart'
+      svg(width="16" height="16" viewBox="0 0 24 24" fill=c aria-hidden="true")&attributes(attributes)
+        path(d="M12 21s-8-5.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.6-8 11-8 11z")
+    when 'mail'
+      svg(width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=c stroke-width="2" aria-hidden="true")&attributes(attributes)
+        rect(x="3" y="5" width="18" height="14")
+        path(d="M3 6l9 7 9-7")
+    when 'arrow-up'
+      svg(width="16" height="16" viewBox="0 0 16 16" fill="none" stroke=c stroke-width="2" aria-hidden="true")&attributes(attributes)
+        path(d="M3 10l5-5 5 5")
+    when 'quote'
+      svg(width="40" height="32" viewBox="0 0 40 32" fill=c aria-hidden="true")&attributes(attributes)
+        path(d="M0 32V16C0 6 5 1 15 0v6c-5 1-7 4-7 8h7v18zm22 0V16c0-10 5-15 15-16v6c-5 1-7 4-7 8h7v18z")
+    when 'web'
+      svg(width="40" height="40" viewBox="0 0 40 40" fill="none" stroke=c stroke-width="2" aria-hidden="true")&attributes(attributes)
+        rect(x="6" y="9" width="28" height="19")
+        path(d="M14 33h12M20 28v5")
+    when 'mobile'
+      svg(width="40" height="40" viewBox="0 0 40 40" fill="none" stroke=c stroke-width="2" aria-hidden="true")&attributes(attributes)
+        rect(x="9" y="5" width="22" height="30" rx="3")
+        path(d="M18 30h4")
+    when 'photo'
+      svg(width="40" height="40" viewBox="0 0 40 40" fill="none" stroke=c stroke-width="2" aria-hidden="true")&attributes(attributes)
+        path(d="M7 30l8-12 7 8 4-5 7 9z")
+        circle(cx="28" cy="11" r="3")
+    when 'brand'
+      svg(width="40" height="40" viewBox="0 0 40 40" fill=c aria-hidden="true")&attributes(attributes)
+        path(d="M20 34s-13-8.5-13-18a7 7 0 0 1 13-3.5A7 7 0 0 1 33 16c0 9.5-13 18-13 18z")
+    default
+      //- невідома назва: нічого не виводимо
