@@ -8,7 +8,10 @@ nav.nav(aria-label="Main")
   .nav__extra
     +btn('Contact us', '#contact')
     +btn('Favourites', '#', 'ghost')
+    //- контакти необов'язкові: показуємо лише ті, що є в даних
     address.nav__contacts
-      a(href=`mailto:${contact.email}`)= contact.email
-      a(href=`tel:${contact.phoneHref}`)= contact.phone
+      if contact.email
+        a(href=`mailto:${contact.email}`)= contact.email
+      if contact.phone
+        a(href=`tel:${contact.phoneHref}`)= contact.phone
     +socials(socials)

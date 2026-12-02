@@ -11,9 +11,13 @@ section#works.section.works
       each filter in filters
         label.chip(for=`f-${filter.id}`)= filter.label
 
-    ul.grid
-      each work in works
-        li(data-category=work.category)
-          +work-card(work)
+    //- unless/else: якщо робіт немає, показуємо повідомлення замість сітки
+    unless works.length
+      p.works__empty No works yet.
+    else
+      ul.grid
+        each work in works
+          li(data-category=work.category)
+            +work-card(work)
 
     +btn('Load more works', '#', 'ghost')(class="btn--center")

@@ -1,7 +1,11 @@
-//- +picture('hero', 'Опис', false). Третій параметр: lazy (для першого екрана - false)
+//- +picture('hero', 'Опис', false). Третій параметр lazy: для першого екрана - false
 mixin picture(name, alt, lazy = true)
   - const path = `/src/assets/images/${name}`
   picture
     source(type="image/avif" srcset=`${path}-480.avif 480w, ${path}-960.avif 960w` sizes="100vw")
     source(type="image/webp" srcset=`${path}-480.webp 480w, ${path}-960.webp 960w` sizes="100vw")
-    img(src=`${path}-960.jpg` alt=alt loading=(lazy ? 'lazy' : 'eager'))&attributes(attributes)
+    //- зображення нижче першого екрана вантажимо лінивим способом
+    if lazy
+      img(src=`${path}-960.jpg` alt=alt loading="lazy" decoding="async")&attributes(attributes)
+    else
+      img(src=`${path}-960.jpg` alt=alt loading="eager" fetchpriority="high")&attributes(attributes)
