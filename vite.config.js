@@ -14,6 +14,7 @@ export default {
         }),
         pug({root: './src'}),
     ],
+    build: { assetsInlineLimit: 0 },
     resolve: {
         alias: {
             '@': path.resolve(import.meta.dirname, 'src'),
