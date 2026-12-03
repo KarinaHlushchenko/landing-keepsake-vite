@@ -1,208 +1,110 @@
-# Vite Pug Template
+# Keepsake — лендінг на Vite + Pug + SCSS
 
-Шаблон для швидкого старту проєктів з використанням **Vite**, **Pug**, та **SCSS**.  
-Структура оптимізована для компонентного підходу: Pug-компоненти, SCSS-модулі та гнучка система підключення стилів.
+Лабораторна робота №9: лендінг Keepsake з лабораторної №7, перенесений на збірку Vite з шаблонізатором Pug, препроцесором SCSS, PostCSS (Autoprefixer), оптимізацією зображень і перевіркою якості коду.
 
----
+**Демо:** https://karinahlushchenko.github.io/landing-keepsake-vite/
 
-## 🔧 Вимоги до середовища
+**Репозиторій:** https://github.com/KarinaHlushchenko/landing-keepsake-vite
 
-Для запуску проєкту необхідно мати встановлений Node.js (версія 20 або новіша) та npm.
+## Вимоги до середовища
 
-### 1. Перевірка наявності Node.js і npm
+- Node.js 20.19+ або 22.12+ (рекомендовано актуальну LTS-версію)
+- npm (встановлюється разом із Node.js)
+- Git
 
-```bash
-node -v
-npm -v
-```
+## Команди
 
-Якщо у консолі з’явилися версії (наприклад v20.10.0), усе гаразд ✅
+| Команда           | Що робить                                                                        |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `npm install`     | Встановлює всі залежності з `package-lock.json` і вмикає git-хуки (husky)        |
+| `npm run dev`     | Запускає dev-сервер Vite з автооновленням сторінки                               |
+| `npm run build`   | Збирає продакшн-версію в папку `dist/`                                           |
+| `npm run preview` | Відкриває зібрану версію з `dist/` локально                                      |
+| `npm run format`  | Форматує весь код через Prettier                                                 |
+| `npm run lint`    | Перевіряє SCSS через Stylelint і форматування через Prettier (`--check`)         |
+| `npm run images`  | Генерує AVIF, WebP і JPG різних розмірів з оригіналів у `src/assets/images-src/` |
+| `npm run sizes`   | Рахує розміри CSS і зображень та оновлює таблицю в цьому README                  |
 
-### 2. Встановлення Node.js
-
-Якщо Node.js не встановлено — завантажте останню LTS-версію з офіційного сайту:
-👉 https://nodejs.org
-
-Після встановлення перевірте знову:
-
-```bash
-node -v
-npm -v
-```
-
-## 🚀 Запуск проєкту
-
-### 1. Встановлення залежностей
-
-```bash
-npm install
-```
-
-### 2. Режим розробки
-
-```bash
-npm run dev
-```
-
-Проєкт запуститься локально (зазвичай на [http://localhost:5173](http://localhost:5173))  
-Файли автоматично оновлюються при зміні коду.
-
-### 3. Збірка для продакшну
-
-```bash
-npm run build
-```
-
-Готові файли з’являться в директорії `dist/`.
-
-### 4. Перегляд зібраної версії
-
-```bash
-npm run preview
-```
-
----
-
-## 🧩 Структура проєкту
+## Структура проєкту
 
 ```
-src/
- ├─ assets/              # зображення, шрифти, інші ресурси
- ├─ components/          # Pug-компоненти (header, footer, content, ...)
- ├─ data/                # файли з даними
- ├─ includes/            # head, meta, fonts (частини шаблону)
- ├─ layouts/             # основні макети сторінок
- ├─ pages/               # сторінки сайту
- ├─ styles/              # SCSS-структура
- │   ├─ base/            # базові стилі: reset, типографія
- │   ├─ components/      # стилі компонентів
- │   ├─ layout/          # сітка, секції
- │   ├─ utils/           # змінні, міксіни
- │   └─ main.scss        # головний файл стилів
- └─ vite.config.js       # налаштування Vite + Vituum
+landing-keepsake-vite/
+├── .github/workflows/deploy.yml  # GitHub Actions: збірка і публікація на GitHub Pages
+├── .husky/pre-commit             # хук: перед комітом запускає lint-staged
+├── scripts/
+│   ├── images.mjs                # оптимізація зображень (sharp)
+│   └── sizes.mjs                 # підрахунок розмірів для README
+├── src/
+│   ├── assets/
+│   │   ├── images-src/           # оригінали зображень
+│   │   └── images/               # згенеровані AVIF / WebP / JPG
+│   ├── components/sections/      # секції сторінки (Pug)
+│   ├── data/                     # дані для сторінки: масиви об'єктів (Pug)
+│   ├── layouts/main.pug          # базовий макет сторінки
+│   ├── mixins/                   # Pug-міксини: btn, icon, picture, work-card, socials
+│   ├── pages/                    # сторінки, які збирає Vite
+│   └── styles/
+│       ├── abstracts/            # змінні, мапи, функції, міксини (не генерують CSS)
+│       ├── base/                 # reset і базові стилі
+│       ├── layout/               # каркас: header, footer, container
+│       └── components/           # БЕМ-блоки: кнопки, картки, секції
+├── .browserslistrc               # цільові браузери
+├── .editorconfig                 # єдині налаштування редактора
+├── .lintstagedrc.json            # які перевірки запускати перед комітом
+├── .prettierrc / .prettierignore # налаштування Prettier
+├── .stylelintrc.json             # правила Stylelint (БЕМ, вкладеність ≤ 3)
+├── postcss.config.js             # PostCSS + Autoprefixer
+└── vite.config.js                # налаштування Vite (base для GitHub Pages)
 ```
 
----
+## Архітектура Pug
 
-## 📝 Робота з Pug
+- **Макет** `layouts/main.pug` містить спільний каркас сторінки (`head`, шапка, підвал) і блоки `block`, які сторінка перевизначає через `extends`, а також доповнює через `append` / `prepend`.
+- **Секції** лежать окремими файлами в `components/sections/` і підключаються через `include`.
+- **Дані** (роботи, журнал, відгуки тощо) винесені в `data/` як масиви об'єктів. Розмітка генерується з них циклами `each`, тому для нового елемента достатньо додати об'єкт у масив.
+- **Міксини** (`btn`, `icon`, `picture`, `work-card`, `socials`) — це повторно використовувані шматки розмітки з параметрами. Наприклад, `picture` генерує `<picture>` з джерелами AVIF і WebP, `srcset` / `sizes`, `width` / `height` і `loading="lazy"`.
+- **Умови** `if` / `unless` / `case` змінюють розмітку залежно від даних (наприклад, варіант кнопки чи картки).
 
-### 📄 Мінімальний приклад сторінки (`src/pages/index.pug`)
+## Архітектура SCSS
 
-```pug
-doctype html
-html(lang='en')
-  include ../includes/head.pug
+Стилі поділено на шари за підходом 7-1 (спрощено). У кожній папці є `_index.scss`, який збирає файли через `@forward`, а файли підключаються через `@use` (без `@import`).
 
-  body
-    include ../components/header.pug
+- `abstracts/` — дизайн-токени в мапах (кольори, відступи, брейкпоінти), функція `rem()`, міксин медіазапитів `mq()` та інші міксини. Цей шар сам по собі не генерує CSS.
+- `base/` — reset і стилі для тегів.
+- `layout/` — великі частини сторінки (шапка, підвал, контейнер).
+- `components/` — БЕМ-блоки. Елементи і модифікатори пишуться через `&__` і `&--`, вкладеність не більше 3 рівнів, без `id`-селекторів і `!important`.
 
-    main.page
-      section.intro
-        h1 Hello, Vite + Pug + SCSS!
-        p Це приклад простої сторінки з компонентами.
+## Інструменти
 
-    include ../components/footer.pug
-```
+| Інструмент                                   | Для чого потрібен                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Vite                                         | Збирач: dev-сервер, продакшн-збірка, мініфікація CSS, хешовані назви файлів        |
+| Vituum + `@vituum/vite-plugin-pug`           | Дає Vite змогу збирати сторінки з Pug-шаблонів                                     |
+| Pug                                          | Шаблонізатор: макети, міксини, цикли, умови замість ручного HTML                   |
+| Sass (SCSS)                                  | Препроцесор: змінні, мапи, функції, міксини, модулі `@use` / `@forward`            |
+| PostCSS + Autoprefixer                       | Автоматично додає вендорні префікси (`-webkit-` тощо) для браузерів з Browserslist |
+| Browserslist                                 | Один список цільових браузерів для Autoprefixer та інших інструментів              |
+| sharp                                        | Генерує зображення AVIF / WebP / JPG потрібних розмірів                            |
+| Prettier + `@prettier/plugin-pug`            | Однакове форматування коду, зокрема Pug-файлів                                     |
+| Stylelint + `stylelint-config-standard-scss` | Перевіряє SCSS: БЕМ-назви класів, вкладеність, заборона `id` і `!important`        |
+| husky                                        | Запускає перевірки автоматично перед кожним комітом (git-хук `pre-commit`)         |
+| lint-staged                                  | Перевіряє й виправляє тільки ті файли, що йдуть у коміт                            |
+| GitHub Actions + GitHub Pages                | Автоматично збирають і публікують сайт після `git push`                            |
 
----
+## Цільові браузери (Browserslist)
 
-### 🧱 Приклад компонентів
+<!-- browsers:start -->
 
-#### `src/components/header.pug`
+Запустіть `npm run sizes`, щоб заповнити цей розділ.
 
-```pug
-header.site-header
-  h2 Логотип або назва сайту
-```
+<!-- browsers:end -->
 
-#### `src/components/footer.pug`
+## Розмір до і після оптимізації
 
-```pug
-footer.site-footer
-  p © 2025 Мій шаблон на Vite + Pug
-```
+<!-- sizes:start -->
 
-#### `src/includes/head.pug`
+Запустіть `npm run sizes`, щоб заповнити таблицю.
 
-```pug
-head
-  meta(charset='utf-8')
-  meta(name='viewport', content='width=device-width, initial-scale=1')
-  title Vite Pug Template
-  link(rel='stylesheet', href='/src/styles/main.scss')
-```
+<!-- sizes:end -->
 
----
-
-## 🎨 Робота з SCSS
-
-### 📂 Структура стилів
-
-Головний файл — `src/styles/main.scss`
-
-```scss
-@use 'utils/index' as *;
-@use 'base/index' as *;
-@use 'layout/index' as *;
-@use 'components/index' as *;
-```
-
----
-
-### 📄 Мінімальний приклад `src/styles/utils/_variables.scss`
-
-```scss
-$color-bg: #f5f5f5;
-$color-text: #222;
-$font-main: 'Inter', sans-serif;
-```
-
----
-
-### 📄 Мінімальний приклад `src/styles/main.scss`
-
-```scss
-@use 'utils/variables' as *;
-
-body {
-  font-family: $font-main;
-  background-color: $color-bg;
-  color: $color-text;
-  margin: 0;
-  padding: 0;
-}
-
-.site-header,
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  background: #ddd;
-}
-
-.intro {
-  text-align: center;
-  padding: 3rem 1rem;
-}
-```
-
----
-
-## 🧠 Корисні поради
-
-- Усі компоненти підключай через `include`.
-- SCSS імпортуй лише у `main.scss`, а не у Pug-файлах.
-- Додавай зображення до `src/assets/` і використовуй їх у коді як:
-  ```pug
-  img(src='/src/assets/logo.png', alt='Logo')
-  ```
-
----
-
-## 📦 Використані пакети
-
-| Пакет                                                                            | Опис                      |
-| -------------------------------------------------------------------------------- | ------------------------- |
-| [Vite](https://vitejs.dev/)                                                      | Швидкий білдер проєктів   |
-| [Vituum](https://vituum.dev/)                                                    | Плагін для шаблонізаторів |
-| [@vituum/vite-plugin-pug](https://www.npmjs.com/package/@vituum/vite-plugin-pug) | Підтримка Pug             |
-| [Sass](https://sass-lang.com/)                                                   | Препроцесор стилів        |
+Браузер завантажує лише **один** формат кожного зображення (зазвичай AVIF) і лише потрібного розміру завдяки `srcset` / `sizes`. Тому реальна вага сторінки менша за суму всіх згенерованих файлів.
