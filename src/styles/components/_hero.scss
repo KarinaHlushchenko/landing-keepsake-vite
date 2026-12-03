@@ -11,6 +11,7 @@
 
   &__title {
     @include caps(var(--fs-h1), 3px, 300, 1.25);
+
     max-width: 800px;
     margin-inline: auto;
     color: var(--color-text-dark);

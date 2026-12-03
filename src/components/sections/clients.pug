@@ -6,17 +6,17 @@ section#clients.section
         li.clients__item= client
 
     figure.review
-      +icon('quote', '#f95858')(class="review__quote")
+      +icon('quote', '#f95858').review__quote
       blockquote.review__text= review.text
       figcaption.review__author
         //- аватар декоративний (ім'я поруч), тому alt порожній
-        span.review__avatar(aria-hidden="true")
-          +picture('avatar', '', { widths: [48, 96], sizes: '48px', width: 96, height: 96 })(class="review__avatar-img")
+        span.review__avatar(aria-hidden='true')
+          +picture('avatar', '', { widths: [48, 96], sizes: '48px', width: 96, height: 96 }).review__avatar-img
         span
           b.review__name= review.name
           br
           span.review__job= review.job
       //- три крапки слайдера, активна перша
-      .review__dots(aria-hidden="true")
+      .review__dots(aria-hidden='true')
         each dot, i in [1, 2, 3]
           span.review__dot(class={ 'review__dot--on': i === 0 })

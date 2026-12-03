@@ -5,11 +5,17 @@ section#works.section.works
 
     //- індекс i потрібен, щоб перша кнопка (All) була обрана
     each filter, i in filters
-      input.works__filter(type="radio" name="filter" id=`f-${filter.id}` data-filter=filter.id checked=(i === 0))
+      input.works__filter(
+        type='radio',
+        name='filter',
+        id=`f-${filter.id}`,
+        data-filter=filter.id,
+        checked=i === 0
+      )
 
     .chips
       each filter in filters
-        label.chip(for=`f-${filter.id}` data-filter=filter.id)= filter.label
+        label.chip(for=`f-${filter.id}`, data-filter=filter.id)= filter.label
 
     //- unless/else: якщо робіт немає, показуємо повідомлення замість сітки
     unless works.length
@@ -20,4 +26,4 @@ section#works.section.works
           li.works-grid__item(data-category=work.category)
             +work-card(work)
 
-    +btn('Load more works', '#', 'ghost')(class="btn--center")
+    +btn('Load more works', '#', 'ghost').btn--center

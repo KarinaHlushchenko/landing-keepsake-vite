@@ -1,9 +1,11 @@
 //- +work-card(work), де work - об'єкт з src/data/works.pug
 mixin work-card(work)
   - const label = work.category[0].toUpperCase() + work.category.slice(1)
-  a.card(class=`card--${work.num}` href="#")&attributes(attributes)
+  a.card(class=`card--${work.num}`, href='#')&attributes(attributes)
     //- картки нижче першого екрана: lazy (значення за замовчуванням)
-    +picture(work.image, work.alt, { sizes: '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw' })(class="card__img")
+    +picture(work.image, work.alt, {
+      sizes: '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw',
+    }).card__img
     span.card__art= work.art
     span.card__over
       span.card__plus= '+'

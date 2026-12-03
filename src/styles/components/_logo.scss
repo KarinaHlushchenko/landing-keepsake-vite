@@ -9,6 +9,7 @@
 
   &__k {
     @include flex-center;
+
     width: var(--logo-k);
     height: var(--logo-k);
     border-radius: 50%;

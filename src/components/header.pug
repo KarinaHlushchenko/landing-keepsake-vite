@@ -1,16 +1,16 @@
 //- Шапка. Мобільне меню працює без JS (checkbox + label)
 header.header
-  input#menu-toggle.menu-toggle(type="checkbox" aria-label="Open menu")
+  input#menu-toggle.menu-toggle(type='checkbox', aria-label='Open menu')
   .container.header__inner
-    a.logo(href="#top" aria-label="Keepsake home")
+    a.logo(href='#top', aria-label='Keepsake home')
       span.logo__k K
       span.logo__text keepsake
 
-    label.burger(for="menu-toggle" aria-hidden="true")
-      +icon('burger-open')(class="burger__open")
-      +icon('burger-close')(class="burger__close")
+    label.burger(for='menu-toggle', aria-hidden='true')
+      +icon('burger-open').burger__open
+      +icon('burger-close').burger__close
 
     include ./navigation
 
-    a.fav(href="#" aria-label="Favourites")
+    a.fav(href='#', aria-label='Favourites')
       +icon('heart')

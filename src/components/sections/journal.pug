@@ -5,9 +5,14 @@ section#journal.section.journal
       each post in posts
         li.journal__item
           article.post
-            +picture(post.image, post.alt, { widths: [150, 300], sizes: '(min-width: 768px) 150px, 96px', width: 300, height: 300 })(class="post__img")
+            +picture(post.image, post.alt, {
+              widths: [150, 300],
+              sizes: '(min-width: 768px) 150px, 96px',
+              width: 300,
+              height: 300,
+            }).post__img
             div
               p.post__meta= post.meta
               h3.post__title= post.title
               p= post.text
-              a.post__link(href="#") Read more
+              a.post__link(href='#') Read more

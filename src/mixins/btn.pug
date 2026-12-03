@@ -2,7 +2,7 @@
 //- Усередину можна вкласти іконку, вона піде перед текстом
 mixin btn(text, href = '#', variant)
   - const cls = variant ? `btn btn--${variant}` : 'btn'
-  a(class=cls href=href)&attributes(attributes)
+  a(class=cls, href=href)&attributes(attributes)
     if block
       block
     = text

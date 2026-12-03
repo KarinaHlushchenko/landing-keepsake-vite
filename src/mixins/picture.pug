@@ -6,7 +6,15 @@ mixin picture(name, alt, opts)
   - const base = `/src/assets/images/${name}`
   - const srcset = (ext) => o.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ')
   picture
-    source(type="image/avif" srcset=srcset('avif') sizes=o.sizes)
-    source(type="image/webp" srcset=srcset('webp') sizes=o.sizes)
+    source(type='image/avif', srcset=srcset('avif'), sizes=o.sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=o.sizes)
     //- width/height запобігають зсуву макета, decoding="async" не блокує відмальовування
-    img(src=`${base}-${Math.max(...o.widths)}.jpg` alt=alt width=o.width height=o.height loading=(o.lazy ? 'lazy' : false) decoding="async" fetchpriority=(o.lazy ? false : 'high'))&attributes(attributes)
+    img(
+      src=`${base}-${Math.max(...o.widths)}.jpg`,
+      alt=alt,
+      width=o.width,
+      height=o.height,
+      loading=o.lazy ? 'lazy' : false,
+      decoding='async',
+      fetchpriority=o.lazy ? false : 'high'
+    )&attributes(attributes)

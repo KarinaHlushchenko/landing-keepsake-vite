@@ -33,6 +33,7 @@
 
   &__link {
     @include caps;
+
     display: block;
     padding: 14px 0;
     color: var(--color-text-dark);

@@ -5,14 +5,18 @@ block title
   title Keepsake — a digital & branding agency
 
 //- append додає до блоку, не замінюючи його
-append meta
+block append meta
   include ../includes/meta
 
 //- prepend ставить preload шрифтів ПЕРЕД їх підключенням
-prepend fonts
-  link(rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@300;400;700&family=Oswald:wght@300;400;700&display=swap")
+block prepend fonts
+  link(
+    rel='preload',
+    as='style',
+    href='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@300;400;700&family=Oswald:wght@300;400;700&display=swap'
+  )
 
-append fonts
+block append fonts
   include ../includes/fonts
 
 block data
@@ -28,5 +32,5 @@ block footer
   include ../components/footer
 
 //- append додає скрипт до блоку scripts макета
-append scripts
-  script(type="module" src="/src/scripts/subscribe.js")
+block append scripts
+  script(type='module', src='/src/scripts/subscribe.js')

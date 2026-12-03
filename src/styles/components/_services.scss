@@ -17,6 +17,7 @@
 
   &__icon {
     @include flex-center;
+
     width: var(--icon-service);
     height: var(--icon-service);
     margin: 0 auto 16px;
@@ -31,6 +32,7 @@
 
   &__name {
     @include caps(rem(14), 1.5px, 400, 1.2);
+
     margin-bottom: 8px;
     color: var(--color-text-dark);
   }

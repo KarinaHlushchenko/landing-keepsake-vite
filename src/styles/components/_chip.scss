@@ -18,17 +18,21 @@
 }
 
 .chip {
-    @include caps;
-    flex: none;
-    padding: 9px 16px;
-    color: var(--color-text-dark);
-    border: 1px solid var(--color-border);
-    cursor: pointer;
-    user-select: none;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  @include caps;
 
-    &:hover {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-    }
+  flex: none;
+  padding: 9px 16px;
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
 }
