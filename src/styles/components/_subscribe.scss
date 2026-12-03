@@ -1,0 +1,85 @@
+@use '../abstracts' as *;
+
+.subscribe {
+  order: -1;
+
+  @include mq(md) {
+    order: 0;
+    flex: 0 1 380px;
+  }
+
+  &__title {
+    @include caps(rem(14), 1.5px);
+    margin-bottom: 14px;
+    color: var(--color-white);
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @include mq(md) {
+      flex-direction: row;
+    }
+  }
+
+  &__input {
+    height: 40px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--color-white);
+    border: 1px solid var(--color-input-border);
+    outline: 0;
+
+    @include mq(md) {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &:focus {
+      border-color: var(--color-teal);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-accent);
+    }
+  }
+
+  &__agree {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: rem(13);
+  }
+
+  &__error {
+    display: none;
+    margin-top: 6px;
+    font-size: rem(12);
+    color: var(--color-accent);
+  }
+
+  &__success {
+    padding: 14px;
+    color: var(--color-teal);
+    border: 1px solid var(--color-teal);
+  }
+
+  // помилки показуються після спроби відправки (клас is-submitted ставить JS)
+  &__row:has(.subscribe__input:user-invalid) + .subscribe__error {
+    display: block;
+  }
+
+  &.is-submitted {
+    .subscribe__input:invalid {
+      border-color: var(--color-accent);
+    }
+
+    .subscribe__row:has(.subscribe__input:invalid) + .subscribe__error,
+    .subscribe__agree:has(input:invalid) + .subscribe__error {
+      display: block;
+    }
+  }
+}

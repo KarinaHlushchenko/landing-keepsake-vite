@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-right: calc(-1 * var(--side));
+  margin-bottom: 24px;
+  padding-right: var(--side);
+  padding-bottom: 4px;
+  overflow-x: auto;
+
+  @include mq(md) {
+    flex-wrap: wrap;
+    margin-right: 0;
+    padding-right: 0;
+    overflow: visible;
+  }
+}
+
+.chip {
+  @include caps;
+  flex: none;
+  padding: 9px 16px;
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}

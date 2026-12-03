@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+.socials {
+  display: flex;
+  gap: 8px;
+
+  &__link {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font: 700 #{rem(11)}/1 var(--font-body);
+
+    &:hover {
+      background: var(--color-teal);
+    }
+  }
+}

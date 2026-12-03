@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+.works {
+  &__filter {
+    @include visually-hidden;
+  }
+
+  &__empty {
+    color: var(--color-muted);
+  }
+}
+
+// Фільтр без JS: радіокнопка + сусідні селектори.
+// Правила генеруються з переліку категорій
+@each $name in $filter-names {
+  .works__filter[data-filter='#{$name}'] {
+    // активний чип
+    &:checked ~ .chips .chip[data-filter='#{$name}'] {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-white);
+    }
+
+    // фокус з клавіатури
+    &:focus-visible ~ .chips .chip[data-filter='#{$name}'] {
+      @include focus-ring;
+    }
+
+    // ховаємо картки інших категорій (для «all» показуємо всі)
+    @if $name != 'all' {
+      &:checked ~ .works-grid .works-grid__item:not([data-category='#{$name}']) {
+        display: none;
+      }
+    }
+  }
+}

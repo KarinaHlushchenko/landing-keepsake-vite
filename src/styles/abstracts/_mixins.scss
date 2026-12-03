@@ -1,0 +1,40 @@
+// Візуально прихований елемент (доступний для скрінрідерів)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Центрування через flex. Параметри за замовчуванням: gap та display
+@mixin flex-center($gap: null, $display: flex) {
+  display: $display;
+  align-items: center;
+  justify-content: center;
+
+  @if $gap {
+    gap: $gap;
+  }
+}
+
+// Кільце фокуса для клавіатурної навігації
+@mixin focus-ring($color: var(--color-teal), $offset: 2px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+// Великі літери шрифтом заголовків (розмір, відступ між літерами, насиченість, інтерліньяж)
+@mixin caps($size: var(--fs-ui), $spacing: 1px, $weight: 400, $line: 1) {
+  font: #{$weight} #{$size}/#{$line} var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: $spacing;
+}
+
+// Перетворює map на CSS custom properties
+@mixin custom-properties($map, $prefix: '') {
+  @each $name, $value in $map {
+    --#{$prefix}#{$name}: #{$value};
+  }
+}

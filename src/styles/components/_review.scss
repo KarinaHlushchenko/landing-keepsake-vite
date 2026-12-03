@@ -1,0 +1,56 @@
+@use '../abstracts' as *;
+
+.review {
+  padding: 32px var(--side);
+  background: var(--color-bg-light);
+
+  &__text {
+    margin: 16px 0 24px;
+    font: 300 var(--fs-review)/1.6 var(--font-body);
+    color: var(--color-text-dark);
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    font: 400 #{rem(16)}/1 var(--font-head);
+  }
+
+  &__name {
+    font-weight: 700;
+    color: var(--color-text-dark);
+  }
+
+  &__job {
+    font-size: rem(12);
+    color: var(--color-muted);
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+
+    &--on {
+      background: var(--color-accent);
+    }
+  }
+}

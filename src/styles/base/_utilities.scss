@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+.sr {
+  @include visually-hidden;
+}
+
+:focus-visible {
+  @include focus-ring;
+}

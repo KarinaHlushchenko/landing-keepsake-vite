@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 0;
+
+  &__item {
+    flex: 0 0 50%;
+    padding-inline: 8px;
+    text-align: center;
+
+    @include mq(lg) {
+      flex-basis: 25%;
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: var(--icon-service);
+    height: var(--icon-service);
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--color-bg-light);
+
+    svg {
+      width: 40%;
+      height: 40%;
+    }
+  }
+
+  &__name {
+    @include caps(rem(14), 1.5px, 400, 1.2);
+    margin-bottom: 8px;
+    color: var(--color-text-dark);
+  }
+
+  &__text {
+    font-size: rem(13);
+    line-height: 20px;
+  }
+}

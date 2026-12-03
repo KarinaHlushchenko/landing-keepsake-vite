@@ -3,18 +3,18 @@ section#clients.section
     h2.title Clients &amp; kind words
     ul.clients
       each client in clients
-        li= client
+        li.clients__item= client
 
     figure.review
       +icon('quote', '#f95858')(class="review__quote")
       blockquote.review__text= review.text
       figcaption.review__author
-        span.avatar(aria-hidden="true")= review.initials
+        span.review__avatar(aria-hidden="true")= review.initials
         span
           b.review__name= review.name
           br
           span.review__job= review.job
       //- три крапки слайдера, активна перша
-      .dots(aria-hidden="true")
+      .review__dots(aria-hidden="true")
         each dot, i in [1, 2, 3]
-          span.dot(class={ 'dot--on': i === 0 })
+          span.review__dot(class={ 'review__dot--on': i === 0 })

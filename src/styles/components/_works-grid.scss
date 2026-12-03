@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  // mobile: 5 карток, tablet: 8, desktop: 9
+  &__item {
+    &:nth-child(n + 6) {
+      display: none;
+    }
+
+    @include mq(md) {
+      &:nth-child(n + 6) {
+        display: block;
+      }
+
+      &:nth-child(9) {
+        display: none;
+      }
+    }
+
+    @include mq(lg) {
+      &:nth-child(9) {
+        display: block;
+      }
+    }
+  }
+}

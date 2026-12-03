@@ -1,13 +1,13 @@
 section#journal.section.journal
   .container
     h2.title From the journal
-    ul.posts
+    ul.journal__list
       each post in posts
-        li
+        li.journal__item
           article.post
-            span.post__img(class=`p${post.num}`)
+            span.post__img(class=`post__img--${post.num}`)
             div
               p.post__meta= post.meta
               h3.post__title= post.title
               p= post.text
-              a.link(href="#") Read more
+              a.post__link(href="#") Read more

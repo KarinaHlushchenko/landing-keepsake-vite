@@ -1,10 +1,10 @@
 //- +work-card(work), де work - об'єкт з src/data/works.pug
 mixin work-card(work)
   - const label = work.category[0].toUpperCase() + work.category.slice(1)
-  a.card(class=`c${work.num}` href="#")&attributes(attributes)
+  a.card(class=`card--${work.num}` href="#")&attributes(attributes)
     span.card__art= work.art
     span.card__over
-      span.plus= '+'
+      span.card__plus= '+'
       span.card__name= work.name
       span.card__line
       span.card__cat= label

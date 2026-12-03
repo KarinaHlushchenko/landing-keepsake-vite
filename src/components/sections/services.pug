@@ -3,8 +3,8 @@ section#services.section
     h2.title What do we do
     ul.services
       each service in services
-        li.service
-          span.service__icon
+        li.services__item
+          span.services__icon
             +icon(service.icon, service.color)
-          h3.service__name= service.title
-          p= service.text
+          h3.services__name= service.title
+          p.services__text= service.text

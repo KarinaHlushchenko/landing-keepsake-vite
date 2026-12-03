@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Токени -> CSS custom properties
+:root {
+  @include custom-properties($colors, 'color-');
+  @include custom-properties($fonts, 'font-');
+  @include custom-properties(map.get($tokens, base));
+}
+
+@each $bp in (md, lg) {
+  @include mq($bp) {
+    :root {
+      @include custom-properties(map.get($tokens, $bp));
+    }
+  }
+}

@@ -3,4 +3,4 @@ mixin socials(items)
   ul.socials
     each item in items
       li
-        a(href=item.href aria-label=item.label)= item.short
+        a.socials__link(href=item.href aria-label=item.label)= item.short
