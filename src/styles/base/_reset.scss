@@ -21,6 +21,11 @@ svg {
   max-width: 100%;
 }
 
+// <picture> не створює власного блоку: стилі діють на <img>
+picture {
+  display: contents;
+}
+
 button,
 input {
   font: inherit;
@@ -32,7 +37,6 @@ address {
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 70px;
-    text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
 }

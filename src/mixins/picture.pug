@@ -1,11 +1,12 @@
-//- +picture('hero', 'Опис', false). Третій параметр lazy: для першого екрана - false
-mixin picture(name, alt, lazy = true)
-  - const path = `/src/assets/images/${name}`
+//- Адаптивне зображення: AVIF -> WebP -> JPEG
+//- +picture('work-01', 'Опис', { widths: [400, 800], sizes: '100vw', width: 800, height: 632, lazy: true })(class="...")
+//- lazy: false - для зображень першого екрана (без lazy, з fetchpriority="high")
+mixin picture(name, alt, opts)
+  - const o = Object.assign({ widths: [400, 800], sizes: '100vw', width: 800, height: 632, lazy: true }, opts)
+  - const base = `/src/assets/images/${name}`
+  - const srcset = (ext) => o.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ')
   picture
-    source(type="image/avif" srcset=`${path}-480.avif 480w, ${path}-960.avif 960w` sizes="100vw")
-    source(type="image/webp" srcset=`${path}-480.webp 480w, ${path}-960.webp 960w` sizes="100vw")
-    //- зображення нижче першого екрана вантажимо лінивим способом
-    if lazy
-      img(src=`${path}-960.jpg` alt=alt loading="lazy" decoding="async")&attributes(attributes)
-    else
-      img(src=`${path}-960.jpg` alt=alt loading="eager" fetchpriority="high")&attributes(attributes)
+    source(type="image/avif" srcset=srcset('avif') sizes=o.sizes)
+    source(type="image/webp" srcset=srcset('webp') sizes=o.sizes)
+    //- width/height запобігають зсуву макета, decoding="async" не блокує відмальовування
+    img(src=`${base}-${Math.max(...o.widths)}.jpg` alt=alt width=o.width height=o.height loading=(o.lazy ? 'lazy' : false) decoding="async" fetchpriority=(o.lazy ? false : 'high'))&attributes(attributes)

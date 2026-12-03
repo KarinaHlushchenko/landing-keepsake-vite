@@ -5,7 +5,7 @@ section#journal.section.journal
       each post in posts
         li.journal__item
           article.post
-            span.post__img(class=`post__img--${post.num}`)
+            +picture(post.image, post.alt, { widths: [150, 300], sizes: '(min-width: 768px) 150px, 96px', width: 300, height: 300 })(class="post__img")
             div
               p.post__meta= post.meta
               h3.post__title= post.title

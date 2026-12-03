@@ -1,13 +1,5 @@
 @use '../abstracts' as *;
 
-// Кольори заглушок зображень статей
-$post-colors: (
-  1: #6b5645,
-  2: #3f4048,
-  3: #7fc3dc,
-  4: #26272b
-);
-
 .post {
   display: flex;
   gap: 16px;
@@ -16,16 +8,11 @@ $post-colors: (
     flex: none;
     width: 96px;
     height: 96px;
+    object-fit: cover;
 
     @include mq(md) {
       width: 150px;
       height: 150px;
-    }
-
-    @each $num, $color in $post-colors {
-      &--#{$num} {
-        background: $color;
-      }
     }
   }
 

@@ -9,7 +9,9 @@ section#clients.section
       +icon('quote', '#f95858')(class="review__quote")
       blockquote.review__text= review.text
       figcaption.review__author
-        span.review__avatar(aria-hidden="true")= review.initials
+        //- аватар декоративний (ім'я поруч), тому alt порожній
+        span.review__avatar(aria-hidden="true")
+          +picture('avatar', '', { widths: [48, 96], sizes: '48px', width: 96, height: 96 })(class="review__avatar-img")
         span
           b.review__name= review.name
           br

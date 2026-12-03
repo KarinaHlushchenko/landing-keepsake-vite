@@ -24,8 +24,17 @@ $card-themes: (
     aspect-ratio: 1 / 0.79;
   }
 
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   &__art {
     @include flex-center;
+    position: relative;
     @include caps(rem(28), 2px, 700);
     height: 100%;
     padding: 10px;
