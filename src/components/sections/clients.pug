@@ -16,7 +16,7 @@ section#clients.section
           b.review__name= review.name
           br
           span.review__job= review.job
-      //- три крапки слайдера, активна перша
-      .review__dots(aria-hidden='true')
+    //- три крапки слайдера, активна перша
+    .review__dots(aria-hidden='true')
       each dot, i in [1, 2, 3]
-      span.review__dot(class={ 'review__dot--on': i === 0 })
+        span.review__dot(class={ 'review__dot--on': i === 0 })
